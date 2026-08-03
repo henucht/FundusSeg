@@ -1,0 +1,46 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>MyApp</RootNamespace>
+    <AssemblyName>MyApp</AssemblyName>
+    <Version>0.1.0</Version>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- MVVM 源生成器，几乎零样板 -->
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.2.2" />
+    <!-- 依赖注入 -->
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="8.0.0" />
+    <!-- 配置 -->
+    <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="8.0.0" />
+    <!-- 日志 -->
+    <PackageReference Include="Serilog" Version="4.0.0" />
+    <PackageReference Include="Serilog.Sinks.File" Version="5.0.0" />
+    <!-- C# ONNX 推理（主路径，零 Python / 零 torch） -->
+    <PackageReference Include="Microsoft.ML.OnnxRuntime" Version="1.20.0" />
+    <!-- 图像预处理：resize / normalize -->
+    <PackageReference Include="SixLabors.ImageSharp" Version="3.1.7" />
+    <!-- 启发式病灶检测：通道分析、形态学 -->
+    <PackageReference Include="OpenCvSharp4" Version="4.10.0.20241108" />
+    <PackageReference Include="OpenCvSharp4.runtime.win" Version="4.10.0.20241108" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 应用图标与品牌资源 -->
+    <Resource Include="Assets\icon.ico" />
+    <Resource Include="Assets\icon_256.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 让损坏状态异常（原生 AccessViolation 等）可被托管代码捕获并写日志，
+         避免 248MB 大模型在极端情况下原生崩溃时进程静默闪退、无日志可查。 -->
+    <RuntimeHostConfigurationOption Include="System.Runtime.LegacyCorruptedStateExceptionsPolicy" Value="true" />
+  </ItemGroup>
+
+</Project>

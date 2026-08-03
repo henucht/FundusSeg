@@ -1,0 +1,5 @@
+# Python 兜底路径仅需（convert_to_onnx.py 转换 + classify_dr.py/infer.py 兜底）
+# 你的 C 盘 miniconda 已有 torch/torchvision —— 不需要 pip install torch
+numpy
+pillow
+scipy

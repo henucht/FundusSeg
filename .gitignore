@@ -1,0 +1,34 @@
+# ===== Build output =====
+bin/
+obj/
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+.vs/
+.vscode/
+
+# ===== Large model weights & datasets (NEVER commit) =====
+dataset/
+_previews/
+_converted/
+_tmp/
+_test_data/
+python/weights/
+*.onnx
+*.pth
+*.pt
+*.ckpt
+*.bin
+
+# ===== Python caches =====
+__pycache__/
+*.pyc
+
+# ===== Vendored third-party reference (binary-heavy) =====
+VesselSeg-Pytorch-master/
+
+# ===== Misc =====
+*.cache
+.DS_Store
+.workbuddy/

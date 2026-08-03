@@ -1,0 +1,997 @@
+<Window x:Class="MyApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:converters="clr-namespace:MyApp.Converters"
+        Title="FundusSeg" Height="760" Width="1120"
+        Icon="pack://application:,,,/MyApp;component/Assets/icon.ico"
+        Background="#0B1121" WindowStartupLocation="CenterScreen"
+        WindowStyle="None" ResizeMode="CanResizeWithGrip">
+
+    <Window.Resources>
+        <converters:StringEqualsConverter x:Key="StringEqualsConverter"/>
+        <converters:PathToFileNameConverter x:Key="PathToFileNameConverter"/>
+
+        <SolidColorBrush x:Key="SidebarBg" Color="#070B14"/>
+        <SolidColorBrush x:Key="ContentBg" Color="#F1F5F9"/>
+        <SolidColorBrush x:Key="Accent" Color="#3B82F6"/>
+        <SolidColorBrush x:Key="Success" Color="#10B981"/>
+        <SolidColorBrush x:Key="CardBg" Color="#FFFFFF"/>
+
+        <Style x:Key="MenuButton" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#475569"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Padding" Value="8,4"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="4"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#F1F5F9"/>
+                                <Setter Property="Foreground" Value="#0F172A"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="Menu">
+            <Setter Property="Background" Value="#0B1121"/>
+            <Setter Property="Foreground" Value="#CBD5E1"/>
+            <Setter Property="BorderBrush" Value="#1E293B"/>
+        </Style>
+        <Style TargetType="MenuItem">
+            <Setter Property="Foreground" Value="#1E293B"/>
+            <Setter Property="Padding" Value="10,4"/>
+        </Style>
+
+        <Style x:Key="TitleBtn" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#64748B"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Width" Value="40"/>
+            <Setter Property="Height" Value="32"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="0">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#FEE2E2"/>
+                                <Setter Property="Foreground" Value="#EF4444"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="TabControl">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="TabStripPlacement" Value="Left"/>
+        </Style>
+
+        <Style TargetType="TabItem">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#E2E8F0"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="18,12"/>
+            <Setter Property="Width" Value="200"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TabItem">
+                        <Border x:Name="Border" Background="{TemplateBinding Background}"
+                                BorderThickness="3,0,0,0" BorderBrush="Transparent"
+                                Padding="{TemplateBinding Padding}" Cursor="Hand">
+                            <ContentPresenter Content="{TemplateBinding Header}" VerticalAlignment="Center"
+                                              HorizontalAlignment="Left"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="Border" Property="Background" Value="#1E293B"/>
+                                <Setter TargetName="Border" Property="BorderBrush" Value="#3B82F6"/>
+                                <Setter Property="Foreground" Value="#FFFFFF"/>
+                                <Setter Property="FontWeight" Value="SemiBold"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Foreground" Value="#FFFFFF"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="PrimaryBtn" TargetType="Button">
+            <Setter Property="Background" Value="#3B82F6"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="600"/>
+            <Setter Property="Padding" Value="24,10"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="8" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#2563EB"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Background" Value="#94A3B8"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="GhostBtn" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#64748B"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="BorderBrush" Value="#CBD5E1"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="6"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="BorderBrush" Value="#3B82F6"/>
+                                <Setter Property="Foreground" Value="#3B82F6"/>
+                                <Setter Property="Background" Value="#F8FAFC"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="BorderBrush" Value="#CBD5E1"/>
+                                <Setter Property="Foreground" Value="#94A3B8"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="InputBox" TargetType="TextBox">
+            <Setter Property="Background" Value="#F8FAFC"/>
+            <Setter Property="BorderBrush" Value="#CBD5E1"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="10,8"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Foreground" Value="#475569"/>
+            <Setter Property="IsReadOnly" Value="True"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+        </Style>
+
+        <Style x:Key="Card" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="24"/>
+            <Setter Property="Margin" Value="0,0,0,12"/>
+            <Setter Property="BorderBrush" Value="#E2E8F0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+
+        <Style x:Key="MetricCard" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="Padding" Value="16"/>
+            <Setter Property="BorderBrush" Value="#E2E8F0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+
+        <Style x:Key="SectionTitle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="22"/>
+            <Setter Property="FontWeight" Value="700"/>
+            <Setter Property="Foreground" Value="#0F172A"/>
+        </Style>
+
+        <Style x:Key="SectionSub" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Foreground" Value="#1E293B"/>
+        </Style>
+
+        <Style x:Key="FieldLabel" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="600"/>
+            <Setter Property="Foreground" Value="#1E293B"/>
+        </Style>
+        <!-- 侧边栏导航图标：蓝色线性风格，与主图标一致 -->
+        <Pen x:Key="NavPen" Brush="#60A5FA" Thickness="1.7" StartLineCap="Round" EndLineCap="Round" LineJoin="Round"/>
+
+        <DrawingImage x:Key="NavLesion">
+            <DrawingImage.Drawing>
+                <GeometryDrawing Pen="{StaticResource NavPen}">
+                    <GeometryDrawing.Geometry>
+                        <PathGeometry Figures="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z M7.5 10.5h.01 M12 8h.01 M16.5 11h.01 M10 14.5h.01"/>
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+            </DrawingImage.Drawing>
+        </DrawingImage>
+
+        <DrawingImage x:Key="NavGrade">
+            <DrawingImage.Drawing>
+                <GeometryDrawing Pen="{StaticResource NavPen}">
+                    <GeometryDrawing.Geometry>
+                        <PathGeometry Figures="M4 8h16v8H4Z M9 8v8 M14 8v8 M12 8v8"/>
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+            </DrawingImage.Drawing>
+        </DrawingImage>
+
+        <DrawingImage x:Key="NavScreen">
+            <DrawingImage.Drawing>
+                <GeometryDrawing Pen="{StaticResource NavPen}">
+                    <GeometryDrawing.Geometry>
+                        <PathGeometry Figures="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14Z M20.5 20.5l-4.5-4.5"/>
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+            </DrawingImage.Drawing>
+        </DrawingImage>
+
+        <DrawingImage x:Key="NavDiscCup">
+            <DrawingImage.Drawing>
+                <GeometryDrawing Pen="{StaticResource NavPen}">
+                    <GeometryDrawing.Geometry>
+                        <PathGeometry Figures="M12 12m-8 0a8 8 0 1 0 16 0a8 8 0 1 0 -16 0 M12 12m-3.5 0a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0"/>
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+            </DrawingImage.Drawing>
+        </DrawingImage>
+
+        <DrawingImage x:Key="NavVessel">
+            <DrawingImage.Drawing>
+                <GeometryDrawing Pen="{StaticResource NavPen}">
+                    <GeometryDrawing.Geometry>
+                        <PathGeometry Figures="M12 21V10 M12 10L7.5 5.5 M12 10l4.5-4.5 M7.5 5.5l-1.5-1.5 M7.5 5.5l1-1.2 M16.5 5.5l1.5-1.5 M16.5 5.5l-1-1.2"/>
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+            </DrawingImage.Drawing>
+        </DrawingImage>
+
+        <DrawingImage x:Key="NavAV">
+            <DrawingImage.Drawing>
+                <GeometryDrawing Pen="{StaticResource NavPen}">
+                    <GeometryDrawing.Geometry>
+                        <PathGeometry Figures="M9 5v14 M15 8v8"/>
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+            </DrawingImage.Drawing>
+        </DrawingImage>
+
+        <DrawingImage x:Key="NavQuant">
+            <DrawingImage.Drawing>
+                <GeometryDrawing Pen="{StaticResource NavPen}">
+                    <GeometryDrawing.Geometry>
+                        <PathGeometry Figures="M5 20V11 M12 20V5 M19 20v-7"/>
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+            </DrawingImage.Drawing>
+        </DrawingImage>
+
+        <DrawingImage x:Key="NavReport">
+            <DrawingImage.Drawing>
+                <GeometryDrawing Pen="{StaticResource NavPen}">
+                    <GeometryDrawing.Geometry>
+                        <PathGeometry Figures="M7 3h7l4 4v14H7Z M14 3v4h4 M10 11h7 M10 15h7 M10 19h4"/>
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+            </DrawingImage.Drawing>
+        </DrawingImage>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- 标题栏 -->
+        <Border Background="#070B14" MouseLeftButtonDown="TitleBarDrag">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Orientation="Horizontal" Margin="14,0,10,0" VerticalAlignment="Center">
+                    <Image Source="pack://application:,,,/MyApp;component/Assets/icon_256.png" Width="22" Height="22"
+                           RenderOptions.BitmapScalingMode="HighQuality" VerticalAlignment="Center"/>
+                    <TextBlock Text="FundusSeg" Foreground="#F8FAFC" FontSize="14" FontWeight="700"
+                               Margin="9,0,0,0" VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <Menu Grid.Column="1" Background="Transparent" Foreground="#CBD5E1" FontSize="12" VerticalAlignment="Center">
+                    <MenuItem Header="文件(_F)" Foreground="#CBD5E1">
+                        <MenuItem Header="打开眼底图...(_O)" InputGestureText="Ctrl+O" Click="OpenFileClick"/>
+                        <MenuItem Header="打开文件夹..." InputGestureText="Ctrl+Shift+O"/>
+                        <Separator/>
+                        <MenuItem Header="保存分割结果...(_S)" InputGestureText="Ctrl+S"/>
+                        <MenuItem Header="导出为 ONNX 报告..."/>
+                        <Separator/>
+                        <MenuItem Header="退出(_X)" Click="CloseClick" InputGestureText="Alt+F4"/>
+                    </MenuItem>
+                    <MenuItem Header="编辑(_E)" Foreground="#CBD5E1">
+                        <MenuItem Header="复制结果(_C)" InputGestureText="Ctrl+C"/>
+                        <MenuItem Header="导出概率表..."/>
+                        <MenuItem Header="清空结果(_L)"/>
+                    </MenuItem>
+                    <MenuItem Header="查看(_V)" Foreground="#CBD5E1">
+                        <MenuItem Header="病灶分类 (_1)" Click="ViewLesionClick" InputGestureText="Ctrl+1"/>
+                        <MenuItem Header="DR 分级 (_2)" Click="ViewDRClick" InputGestureText="Ctrl+2"/>
+                        <MenuItem Header="视盘/视杯 (_3)" Click="ViewDiscCupClick" InputGestureText="Ctrl+3"/>
+                        <MenuItem Header="血管分割 (_4)" Click="ViewVesselClick" InputGestureText="Ctrl+4"/>
+                    </MenuItem>
+                    <MenuItem Header="帮助(_H)" Foreground="#CBD5E1">
+                        <MenuItem Header="使用文档 (_D)" Click="HelpMenu_Click" InputGestureText="F1"/>
+                        <MenuItem Header="关于 FundusSeg (_A)" Click="AboutMenu_Click"/>
+                    </MenuItem>
+                </Menu>
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Top">
+                    <Button Content="_" Style="{StaticResource TitleBtn}" Click="MinimizeClick" Foreground="#94A3B8"/>
+                    <Button x:Name="MaxBtn" Content="□" Style="{StaticResource TitleBtn}" Click="MaximizeClick" Foreground="#94A3B8"/>
+                    <Button Content="×" Style="{StaticResource TitleBtn}" Click="CloseClick"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- 主体 -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="200"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- 左侧导航 -->
+            <Border Grid.Column="0" Background="{StaticResource SidebarBg}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <StackPanel Grid.Row="0" Margin="20,22,20,18">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <Image Source="pack://application:,,,/MyApp;component/Assets/icon_256.png" Width="36" Height="36"
+                                   RenderOptions.BitmapScalingMode="HighQuality"/>
+                            <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
+                                <TextBlock Text="FundusSeg" FontSize="18" FontWeight="700" Foreground="#F8FAFC"/>
+                                <TextBlock Text="眼底影像分析" FontSize="10" Foreground="#64748B" Margin="0,3,0,0"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <TabControl Grid.Row="1" Background="Transparent" BorderThickness="0"
+                                SelectedIndex="0" Margin="0,8,0,0" x:Name="SidebarTabs">
+                        <TabItem>
+                            <TabItem.Header>
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Image Source="{StaticResource NavLesion}" Width="18" Height="18" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                                    <TextBlock Text="病灶分类" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </TabItem.Header>
+                        </TabItem>
+                        <TabItem>
+                            <TabItem.Header>
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Image Source="{StaticResource NavGrade}" Width="18" Height="18" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                                    <TextBlock Text="DR 分级" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </TabItem.Header>
+                        </TabItem>
+                        <TabItem>
+                            <TabItem.Header>
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Image Source="{StaticResource NavDiscCup}" Width="18" Height="18" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                                    <TextBlock Text="视盘/视杯" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </TabItem.Header>
+                        </TabItem>
+                        <TabItem>
+                            <TabItem.Header>
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Image Source="{StaticResource NavVessel}" Width="18" Height="18" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                                    <TextBlock Text="血管分割" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </TabItem.Header>
+                        </TabItem>
+                        <TabItem>
+                            <TabItem.Header>
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Image Source="{StaticResource NavAV}" Width="18" Height="18" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                                    <TextBlock Text="动静脉 A/V" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </TabItem.Header>
+                        </TabItem>
+                        <TabItem>
+                            <TabItem.Header>
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Image Source="{StaticResource NavQuant}" Width="18" Height="18" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                                    <TextBlock Text="血管量化" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </TabItem.Header>
+                        </TabItem>
+                        <TabItem>
+                            <TabItem.Header>
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Image Source="{StaticResource NavReport}" Width="18" Height="18" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                                    <TextBlock Text="批量报告" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </TabItem.Header>
+                        </TabItem>
+                    </TabControl>
+                </Grid>
+            </Border>
+
+            <!-- 右侧内容 -->
+            <Border Grid.Column="1" Background="{StaticResource ContentBg}">
+                <TabControl x:Name="ContentTabs"
+                            Background="Transparent" BorderThickness="0"
+                            TabStripPlacement="Bottom" Style="{x:Null}"
+                            SelectedIndex="{Binding SelectedIndex, ElementName=SidebarTabs, Mode=TwoWay}">
+                    <TabControl.Resources>
+                        <Style TargetType="TabItem">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                        </Style>
+                        <Style TargetType="TabPanel">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                        </Style>
+                    </TabControl.Resources>
+
+                    <!-- Page 0: 病灶分类 -->
+                    <TabItem>
+                        <Grid Margin="0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="340"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="24,20" Background="White">
+                                <StackPanel>
+                                    <TextBlock Style="{StaticResource SectionTitle}" Text="病灶分类" Margin="0,0,0,4"/>
+                                    <TextBlock Style="{StaticResource SectionSub}" Text="微动脉瘤 · 出血 · 渗出 · 棉絮斑" Margin="0,0,0,24"/>
+
+                                    <TextBlock Style="{StaticResource FieldLabel}" Text="选择眼底图像" Margin="0,12,0,8"/>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBox Style="{StaticResource InputBox}" Text="{Binding LesionInputPath, Converter={StaticResource PathToFileNameConverter}}"/>
+                                        <Button Grid.Column="1" Content="浏览" Style="{StaticResource GhostBtn}"
+                                                Margin="8,0,0,0" Command="{Binding PickLesionFileCommand}"/>
+                                    </Grid>
+
+                                    <Button Content="分析病灶" Style="{StaticResource PrimaryBtn}"
+                                            Command="{Binding RunLesionCommand}" Margin="0,20,0,0"
+                                            HorizontalAlignment="Stretch"/>
+                                    <TextBlock Text="{Binding LesionStatus}" FontSize="12" Foreground="#1E293B"
+                                               TextWrapping="Wrap" Margin="0,12,0,0"/>
+                                    <TextBlock Text="基于图像处理启发式检测，非临床诊断"
+                                               FontSize="10" Foreground="#94A3B8" Margin="0,2,0,0"/>
+                                </StackPanel>
+                            </ScrollViewer>
+
+                            <Border Grid.Column="1" Background="White" CornerRadius="12" Margin="0,12,12,12">
+                                <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="24,20">
+                                    <StackPanel>
+                                        <Image Source="{Binding LesionOriginalImage}" Stretch="Uniform" MaxHeight="260"
+                                               Margin="0,0,0,16"/>
+                                        <ItemsControl ItemsSource="{Binding LesionResults}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Border Background="#F8FAFC" CornerRadius="8" Padding="14,12"
+                                                        BorderBrush="#E2E8F0" BorderThickness="1" Margin="0,0,0,8">
+                                                    <Grid>
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="140"/>
+                                                            <ColumnDefinition Width="*"/>
+                                                            <ColumnDefinition Width="64"/>
+                                                        </Grid.ColumnDefinitions>
+                                                        <TextBlock Text="{Binding Name}" FontSize="13" FontWeight="500"
+                                                                   Foreground="#0F172A" VerticalAlignment="Center"/>
+                                                        <ProgressBar Grid.Column="1" Value="{Binding Score}" Maximum="1"
+                                                                     Height="10" Margin="16,0" Foreground="#EF4444"/>
+                                                        <StackPanel Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                                            <TextBlock Text="{Binding Score, StringFormat=P0}" FontSize="14"
+                                                                       FontWeight="700" Foreground="#EF4444"/>
+                                                            <TextBlock Text="{Binding Severity}" FontSize="10" Foreground="#94A3B8"/>
+                                                        </StackPanel>
+                                                    </Grid>
+                                                </Border>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                    </StackPanel>
+                                </ScrollViewer>
+                            </Border>
+                        </Grid>
+                    </TabItem>
+
+                    <!-- Page 1: DR 分级 -->
+                    <TabItem>
+                        <Grid Margin="0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="340"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <ScrollViewer Padding="24,20" Background="White">
+                                <StackPanel>
+                                    <TextBlock Style="{StaticResource SectionTitle}" Text="DR 分级" Margin="0,0,0,4"/>
+                                    <TextBlock Style="{StaticResource SectionSub}" Text="ClementP ResNet18 · 5 级 DR 严重程度" Margin="0,0,0,24"/>
+                                    <TextBlock Style="{StaticResource FieldLabel}" Text="选择眼底图像" Margin="0,12,0,8"/>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBox Style="{StaticResource InputBox}" Text="{Binding GradeInputPath, Converter={StaticResource PathToFileNameConverter}}"/>
+                                        <Button Grid.Column="1" Content="浏览" Style="{StaticResource GhostBtn}" Margin="8,0,0,0" Command="{Binding PickGradeFileCommand}"/>
+                                    </Grid>
+                                    <Button Content="开始分级" Style="{StaticResource PrimaryBtn}" Command="{Binding RunGradeCommand}" Margin="0,20,0,0" HorizontalAlignment="Stretch"/>
+                                    <ProgressBar Value="{Binding GradeProgress}" Maximum="100" Height="4" Margin="0,16,0,0" Foreground="#3B82F6" Background="#E2E8F0"/>
+                                    <TextBlock Text="{Binding GradeStatus}" FontSize="12" Foreground="#1E293B" TextWrapping="Wrap" Margin="0,8,0,0"/>
+                                </StackPanel>
+                            </ScrollViewer>
+                            <Border Grid.Column="1" Background="White" CornerRadius="12" Margin="0,12,12,12">
+                                <ScrollViewer Margin="24,20" Background="White">
+                                    <StackPanel>
+                                        <Image Source="{Binding GradeOriginalImage}" Stretch="Uniform" MaxHeight="260"
+                                               Margin="0,0,0,16"/>
+                                        <Border Style="{StaticResource Card}" Visibility="{Binding GradeResultVisibility}">
+                                            <StackPanel>
+                                                <TextBlock Text="分级结果" FontSize="13" FontWeight="600" Foreground="#1E293B"/>
+                                                <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                                                    <TextBlock Text="{Binding GradeLabelText}" FontSize="32" FontWeight="700" Foreground="#10B981"/>
+                                                    <TextBlock Text="{Binding GradeConfidenceText}" FontSize="18" FontWeight="600" Foreground="#1E293B" Margin="16,10,0,0"/>
+                                                </StackPanel>
+                                            </StackPanel>
+                                        </Border>
+                                        <Border Style="{StaticResource Card}" Visibility="{Binding GradeResultVisibility}">
+                                            <ItemsControl ItemsSource="{Binding GradeBars}">
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate>
+                                                        <Grid Margin="0,8,0,0">
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="56"/>
+                                                                <ColumnDefinition Width="*"/>
+                                                                <ColumnDefinition Width="48"/>
+                                                            </Grid.ColumnDefinitions>
+                                                            <TextBlock Text="{Binding Label}" FontSize="13" Foreground="#1E293B" VerticalAlignment="Center"/>
+                                                            <ProgressBar Grid.Column="1" Value="{Binding Probability}" Maximum="1" Height="12" Margin="12,0" Foreground="#3B82F6"/>
+                                                            <TextBlock Grid.Column="2" Text="{Binding Probability, StringFormat=P0}" FontSize="13" FontWeight="600" Foreground="#3B82F6" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                                        </Grid>
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+                                            </ItemsControl>
+                                        </Border>
+                                    </StackPanel>
+                                </ScrollViewer>
+                            </Border>
+                        </Grid>
+                    </TabItem>
+
+                    <!-- Page 2: 视盘/视杯（原 Page 3） -->
+                    <TabItem>
+                        <Grid Margin="0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="340"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <ScrollViewer Padding="24,20" Background="White">
+                                <StackPanel>
+                                    <TextBlock Style="{StaticResource SectionTitle}" Text="视盘 / 视杯" Margin="0,0,0,4"/>
+                                    <TextBlock Style="{StaticResource SectionSub}" Text="SegFormer-REFUGE · 杯盘比 CDR" Margin="0,0,0,24"/>
+
+                                    <TextBlock Style="{StaticResource FieldLabel}" Text="选择眼底图像" Margin="0,12,0,8"/>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBox Style="{StaticResource InputBox}" Text="{Binding DiscCupInputPath, Converter={StaticResource PathToFileNameConverter}}"/>
+                                        <Button Grid.Column="1" Content="浏览" Style="{StaticResource GhostBtn}"
+                                                Margin="8,0,0,0" Command="{Binding PickDiscCupFileCommand}"/>
+                                    </Grid>
+
+                                    <TextBlock Style="{StaticResource FieldLabel}" Text="分割目标" Margin="0,16,0,8"/>
+                                    <StackPanel Orientation="Horizontal">
+                                        <RadioButton Content="视盘 OD" IsChecked="{Binding DiscCupTaskType, Converter={StaticResource StringEqualsConverter}, ConverterParameter=disc}"
+                                                     GroupName="DiscCupTask" Foreground="#1E293B" FontSize="13"/>
+                                        <RadioButton Content="视杯 OC" Margin="16,0,0,0"
+                                                     IsChecked="{Binding DiscCupTaskType, Converter={StaticResource StringEqualsConverter}, ConverterParameter=cup}"
+                                                     GroupName="DiscCupTask" Foreground="#1E293B" FontSize="13"/>
+                                    </StackPanel>
+
+                                    <Button Content="开始分割" Style="{StaticResource PrimaryBtn}"
+                                            Command="{Binding RunDiscCupCommand}" Margin="0,20,0,0" HorizontalAlignment="Stretch"/>
+                                    <ProgressBar Value="{Binding Progress}" Maximum="100" Height="4" Margin="0,16,0,0" Foreground="#3B82F6" Background="#E2E8F0"/>
+                                    <TextBlock Text="{Binding Status}" FontSize="12" Foreground="#1E293B" TextWrapping="Wrap" Margin="0,8,0,0"/>
+
+                                    <Border Background="#FEF3C7" CornerRadius="8" Padding="14,12" Margin="0,16,0,0"
+                                            Visibility="{Binding CdrVisibility}">
+                                        <StackPanel>
+                                            <TextBlock Text="CDR 杯盘比" FontSize="12" FontWeight="600" Foreground="#92400E"/>
+                                            <TextBlock Text="{Binding CdrText}" FontSize="28" FontWeight="700" Foreground="#78350F"/>
+                                        </StackPanel>
+                                    </Border>
+                                </StackPanel>
+                            </ScrollViewer>
+                            <Border Grid.Column="1" Background="White" CornerRadius="12" Margin="0,12,12,12" Padding="16">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Margin="8">
+                                        <TextBlock Text="原图" FontSize="13" FontWeight="600" Foreground="#94A3B8" Margin="0,0,0,8"/>
+                                        <Border Background="#F8FAFC" CornerRadius="8" BorderBrush="#E2E8F0" BorderThickness="1" MinHeight="200">
+                                            <Image Source="{Binding DiscCupOriginalImage}" Stretch="Uniform" MaxHeight="420" Margin="8"/>
+                                        </Border>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" Margin="8">
+                                        <TextBlock Text="分割结果" FontSize="13" FontWeight="600" Foreground="#3B82F6" Margin="0,0,0,8"/>
+                                        <Border Background="#F8FAFC" CornerRadius="8" BorderBrush="#E2E8F0" BorderThickness="1" MinHeight="200">
+                                            <Image Source="{Binding DiscCupPreviewImage}" Stretch="Uniform" MaxHeight="420" Margin="8"/>
+                                        </Border>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </Grid>
+                    </TabItem>
+
+                    <!-- Page 4: 血管分割 -->
+                    <TabItem>
+                        <Grid Margin="0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="340"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <ScrollViewer Padding="24,20" Background="White">
+                                <StackPanel>
+                                    <TextBlock Style="{StaticResource SectionTitle}" Text="血管分割" Margin="0,0,0,4"/>
+                                    <TextBlock Style="{StaticResource SectionSub}" Text="IterNet / IterMiUnet · 2 类血管掩膜" Margin="0,0,0,24"/>
+
+                                    <TextBlock Style="{StaticResource FieldLabel}" Text="选择眼底图像" Margin="0,12,0,8"/>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBox Style="{StaticResource InputBox}" Text="{Binding VesselInputPath, Converter={StaticResource PathToFileNameConverter}}"/>
+                                        <Button Grid.Column="1" Content="浏览" Style="{StaticResource GhostBtn}"
+                                                Margin="8,0,0,0" Command="{Binding PickVesselFileCommand}"/>
+                                    </Grid>
+
+                                    <Button Content="开始分割" Style="{StaticResource PrimaryBtn}"
+                                            Command="{Binding RunVesselCommand}" Margin="0,20,0,0" HorizontalAlignment="Stretch"/>
+                                    <ProgressBar Value="{Binding Progress}" Maximum="100" Height="4" Margin="0,16,0,0" Foreground="#3B82F6" Background="#E2E8F0"/>
+                                    <TextBlock Text="{Binding Status}" FontSize="12" Foreground="#1E293B" TextWrapping="Wrap" Margin="0,8,0,0"/>
+                                </StackPanel>
+                            </ScrollViewer>
+                            <Grid Grid.Column="1" Margin="0,12,12,12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Border Grid.Column="0" Background="White" CornerRadius="12" Margin="0,0,6,0">
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="*"/>
+                                        </Grid.RowDefinitions>
+                                        <TextBlock Text="原图" FontSize="12" FontWeight="600" Foreground="#64748B"
+                                                   HorizontalAlignment="Center" Margin="0,10,0,0"/>
+                                        <Image Grid.Row="1" Source="{Binding VesselOriginalImage}" Stretch="Uniform" Margin="12"/>
+                                    </Grid>
+                                </Border>
+                                <Border Grid.Column="1" Background="White" CornerRadius="12" Margin="6,0,0,0">
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="*"/>
+                                        </Grid.RowDefinitions>
+                                        <TextBlock Text="分割结果" FontSize="12" FontWeight="600" Foreground="#3B82F6"
+                                                   HorizontalAlignment="Center" Margin="0,10,0,0"/>
+                                        <Image Grid.Row="1" Source="{Binding VesselPreviewImage}" Stretch="Uniform" Margin="12"/>
+                                    </Grid>
+                                </Border>
+                            </Grid>
+                        </Grid>
+                    </TabItem>
+
+                    <!-- Page 5: 动静脉 A/V -->
+                    <TabItem>
+                        <Grid Margin="0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="340"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <ScrollViewer Padding="24,20" Background="White">
+                                <StackPanel>
+                                    <TextBlock Style="{StaticResource SectionTitle}" Text="动静脉 A/V" Margin="0,0,0,4"/>
+                                    <TextBlock Style="{StaticResource SectionSub}" Text="RRWNet · 动脉 / 静脉 / 血管三通道" Margin="0,0,0,24"/>
+
+                                    <TextBlock Style="{StaticResource FieldLabel}" Text="选择眼底图像" Margin="0,12,0,8"/>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBox Style="{StaticResource InputBox}" Text="{Binding AvInputPath, Converter={StaticResource PathToFileNameConverter}}"/>
+                                        <Button Grid.Column="1" Content="浏览" Style="{StaticResource GhostBtn}"
+                                                Margin="8,0,0,0" Command="{Binding PickAvFileCommand}"/>
+                                    </Grid>
+
+                                    <Button Content="开始分割" Style="{StaticResource PrimaryBtn}"
+                                            Command="{Binding RunAvCommand}" Margin="0,20,0,0" HorizontalAlignment="Stretch"/>
+                                    <ProgressBar Value="{Binding Progress}" Maximum="100" Height="4" Margin="0,16,0,0" Foreground="#3B82F6" Background="#E2E8F0"/>
+                                    <TextBlock Text="{Binding Status}" FontSize="12" Foreground="#1E293B" TextWrapping="Wrap" Margin="0,8,0,0"/>
+                                </StackPanel>
+                            </ScrollViewer>
+                            <Grid Grid.Column="1" Margin="0,12,12,12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Border Grid.Column="0" Background="White" CornerRadius="12" Margin="0,0,6,0">
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="*"/>
+                                        </Grid.RowDefinitions>
+                                        <TextBlock Text="原图" FontSize="12" FontWeight="600" Foreground="#64748B"
+                                                   HorizontalAlignment="Center" Margin="0,10,0,0"/>
+                                        <Image Grid.Row="1" Source="{Binding AvOriginalImage}" Stretch="Uniform" Margin="12"/>
+                                    </Grid>
+                                </Border>
+                                <Border Grid.Column="1" Background="White" CornerRadius="12" Margin="6,0,0,0">
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="*"/>
+                                        </Grid.RowDefinitions>
+                                        <TextBlock Text="分割结果" FontSize="12" FontWeight="600" Foreground="#3B82F6"
+                                                   HorizontalAlignment="Center" Margin="0,10,0,0"/>
+                                        <Image Grid.Row="1" Source="{Binding AvPreviewImage}" Stretch="Uniform" Margin="12"/>
+                                    </Grid>
+                                </Border>
+                            </Grid>
+                        </Grid>
+                    </TabItem>
+
+                    <!-- Page 6: 血管量化 -->
+                    <TabItem>
+                        <Grid Margin="0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="340"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <ScrollViewer Padding="24,20" Background="White">
+                                <StackPanel>
+                                    <TextBlock Style="{StaticResource SectionTitle}" Text="血管量化" Margin="0,0,0,4"/>
+                                    <TextBlock Style="{StaticResource SectionSub}" Text="RRWNet · AVR / 密度 / 弯曲度 / 分形维数 / 分支" Margin="0,0,0,24"/>
+
+                                    <TextBlock Style="{StaticResource FieldLabel}" Text="选择眼底图像" Margin="0,12,0,8"/>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBox Style="{StaticResource InputBox}" Text="{Binding QuantInputPath, Converter={StaticResource PathToFileNameConverter}}"/>
+                                        <Button Grid.Column="1" Content="浏览" Style="{StaticResource GhostBtn}"
+                                                Margin="8,0,0,0" Command="{Binding PickQuantFileCommand}"/>
+                                    </Grid>
+
+                                    <Button Content="开始量化" Style="{StaticResource PrimaryBtn}"
+                                            Command="{Binding RunQuantCommand}" Margin="0,20,0,0" HorizontalAlignment="Stretch"/>
+                                    <ProgressBar Value="{Binding Progress}" Maximum="100" Height="4" Margin="0,16,0,0" Foreground="#3B82F6" Background="#E2E8F0"/>
+                                    <TextBlock Text="{Binding Status}" FontSize="12" Foreground="#1E293B" TextWrapping="Wrap" Margin="0,8,0,0"/>
+                                </StackPanel>
+                            </ScrollViewer>
+                            <Border Grid.Column="1" Background="White" CornerRadius="12" Margin="0,12,12,12" Padding="24">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="*"/>
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
+                                    <Grid Grid.Row="0" Margin="0,0,0,12">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Margin="0,0,8,0">
+                                            <TextBlock Text="原图" FontSize="13" FontWeight="600" Foreground="#94A3B8" Margin="0,0,0,8"/>
+                                            <Image Source="{Binding QuantOriginalImage}" Stretch="Uniform" MaxHeight="240"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" Margin="8,0,0,0">
+                                            <TextBlock Text="量化结果" FontSize="13" FontWeight="600" Foreground="#3B82F6" Margin="0,0,0,8"/>
+                                            <Image Source="{Binding QuantPreviewImage}" Stretch="Uniform" MaxHeight="240"/>
+                                        </StackPanel>
+                                    </Grid>
+                                    <Border Grid.Row="1" Background="#F8FAFC" CornerRadius="10" BorderBrush="#E2E8F0" BorderThickness="1">
+                                        <Image Source="{Binding QuantPreviewImage}" Stretch="Uniform" Margin="16"/>
+                                    </Border>
+                                    <UniformGrid Grid.Row="2" Columns="3" Margin="0,16,0,0">
+                                        <Border Style="{StaticResource MetricCard}" Margin="0,0,8,0">
+                                            <StackPanel>
+                                                <TextBlock Text="血管密度" FontSize="11" Foreground="#64748B"/>
+                                                <TextBlock FontSize="20" FontWeight="700" Foreground="#0F172A">
+                                                    <TextBlock.Text>
+                                                        <MultiBinding StringFormat="{}{0:F2}%">
+                                                            <Binding Path="QuantResult.VesselDensity" TargetNullValue="—"/>
+                                                        </MultiBinding>
+                                                    </TextBlock.Text>
+                                                </TextBlock>
+                                            </StackPanel>
+                                        </Border>
+                                        <Border Style="{StaticResource MetricCard}" Margin="4,0,4,0">
+                                            <StackPanel>
+                                                <TextBlock Text="AVR" FontSize="11" Foreground="#64748B"/>
+                                                <TextBlock FontSize="20" FontWeight="700" Foreground="#0F172A">
+                                                    <TextBlock.Text>
+                                                        <MultiBinding StringFormat="{}{0:F2}">
+                                                            <Binding Path="QuantResult.Avr" TargetNullValue="—"/>
+                                                        </MultiBinding>
+                                                    </TextBlock.Text>
+                                                </TextBlock>
+                                            </StackPanel>
+                                        </Border>
+                                        <Border Style="{StaticResource MetricCard}" Margin="8,0,0,0">
+                                            <StackPanel>
+                                                <TextBlock Text="动脉/静脉密度" FontSize="11" Foreground="#64748B"/>
+                                                <TextBlock FontSize="20" FontWeight="700" Foreground="#0F172A">
+                                                    <TextBlock.Text>
+                                                        <MultiBinding StringFormat="{}{0:F2} / {1:F2}">
+                                                            <Binding Path="QuantResult.ArteryDensity" TargetNullValue="—"/>
+                                                            <Binding Path="QuantResult.VeinDensity" TargetNullValue="—"/>
+                                                        </MultiBinding>
+                                                    </TextBlock.Text>
+                                                </TextBlock>
+                                            </StackPanel>
+                                        </Border>
+                                        <Border Style="{StaticResource MetricCard}" Margin="0,8,8,0">
+                                            <StackPanel>
+                                                <TextBlock Text="弯曲度" FontSize="11" Foreground="#64748B"/>
+                                                <TextBlock FontSize="20" FontWeight="700" Foreground="#0F172A">
+                                                    <TextBlock.Text>
+                                                        <MultiBinding StringFormat="{}{0:F2}">
+                                                            <Binding Path="QuantResult.Tortuosity" TargetNullValue="—"/>
+                                                        </MultiBinding>
+                                                    </TextBlock.Text>
+                                                </TextBlock>
+                                            </StackPanel>
+                                        </Border>
+                                        <Border Style="{StaticResource MetricCard}" Margin="4,8,4,0">
+                                            <StackPanel>
+                                                <TextBlock Text="分形维数" FontSize="11" Foreground="#64748B"/>
+                                                <TextBlock FontSize="20" FontWeight="700" Foreground="#0F172A">
+                                                    <TextBlock.Text>
+                                                        <MultiBinding StringFormat="{}{0:F2}">
+                                                            <Binding Path="QuantResult.FractalDimension" TargetNullValue="—"/>
+                                                        </MultiBinding>
+                                                    </TextBlock.Text>
+                                                </TextBlock>
+                                            </StackPanel>
+                                        </Border>
+                                        <Border Style="{StaticResource MetricCard}" Margin="8,8,0,0">
+                                            <StackPanel>
+                                                <TextBlock Text="分支点" FontSize="11" Foreground="#64748B"/>
+                                                <TextBlock FontSize="20" FontWeight="700" Foreground="#0F172A">
+                                                    <TextBlock.Text>
+                                                        <MultiBinding StringFormat="{}{0}">
+                                                            <Binding Path="QuantResult.BranchPoints" TargetNullValue="—"/>
+                                                        </MultiBinding>
+                                                    </TextBlock.Text>
+                                                </TextBlock>
+                                            </StackPanel>
+                                        </Border>
+                                    </UniformGrid>
+                                </Grid>
+                            </Border>
+                        </Grid>
+                    </TabItem>
+
+                    <!-- Page 7: 批量报告 -->
+                    <TabItem>
+                        <Grid Margin="0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="380"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <ScrollViewer Padding="24,20" Background="White">
+                                <StackPanel>
+                                    <TextBlock Style="{StaticResource SectionTitle}" Text="批量结构化报告" Margin="0,0,0,4"/>
+                                    <TextBlock Style="{StaticResource SectionSub}" Text="CSV / JSON / HTML 三件套 · 缺模型自动跳过" Margin="0,0,0,24"/>
+
+                                    <TextBlock Style="{StaticResource FieldLabel}" Text="输入文件夹（含眼底图像）" Margin="0,12,0,8"/>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBox Style="{StaticResource InputBox}" Text="{Binding ReportInputPath}"/>
+                                        <Button Grid.Column="1" Content="浏览" Style="{StaticResource GhostBtn}"
+                                                Margin="8,0,0,0" Command="{Binding PickReportInputFolderCommand}"/>
+                                    </Grid>
+
+                                    <TextBlock Style="{StaticResource FieldLabel}" Text="输出文件夹" Margin="0,16,0,8"/>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBox Style="{StaticResource InputBox}" Text="{Binding ReportOutputPath}"/>
+                                        <Button Grid.Column="1" Content="浏览" Style="{StaticResource GhostBtn}"
+                                                Margin="8,0,0,0" Command="{Binding PickReportOutputFolderCommand}"/>
+                                    </Grid>
+
+                                    <Button Content="生成报告" Style="{StaticResource PrimaryBtn}"
+                                            Command="{Binding RunReportCommand}" Margin="0,20,0,0" HorizontalAlignment="Stretch"/>
+                                    <ProgressBar Value="{Binding ReportProgress}" Maximum="100" Height="4" Margin="0,16,0,0" Foreground="#3B82F6" Background="#E2E8F0"/>
+                                    <TextBlock Text="{Binding ReportStatus}" FontSize="12" Foreground="#1E293B" TextWrapping="Wrap" Margin="0,8,0,0"/>
+                                </StackPanel>
+                            </ScrollViewer>
+                            <Border Grid.Column="1" Background="White" CornerRadius="12" Margin="0,12,12,12" Padding="24">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="*"/>
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
+                                    <TextBlock Text="生成的报告文件" FontSize="16" FontWeight="600" Foreground="#0F172A" Margin="0,0,0,12"/>
+                                    <DataGrid Grid.Row="1" ItemsSource="{Binding ReportFiles}" AutoGenerateColumns="False"
+                                              IsReadOnly="True" HeadersVisibility="Column" BorderBrush="#E2E8F0" BorderThickness="1">
+                                        <DataGrid.Columns>
+                                            <DataGridTextColumn Header="文件名" Binding="{Binding Name}" Width="2*"/>
+                                            <DataGridTextColumn Header="类型" Binding="{Binding TypeText}" Width="1.2*"/>
+                                            <DataGridTextColumn Header="大小" Binding="{Binding SizeText}" Width="0.8*"/>
+                                            <DataGridTemplateColumn Header="操作" Width="0.8*">
+                                                <DataGridTemplateColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <Button Content="打开" Style="{StaticResource GhostBtn}" Padding="8,3"
+                                                                Command="{Binding DataContext.OpenReportFileCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                                                CommandParameter="{Binding}"/>
+                                                    </DataTemplate>
+                                                </DataGridTemplateColumn.CellTemplate>
+                                            </DataGridTemplateColumn>
+                                        </DataGrid.Columns>
+                                    </DataGrid>
+                                    <Button Grid.Row="2" Content="打开报告文件夹" Style="{StaticResource GhostBtn}"
+                                            Command="{Binding OpenReportFolderCommand}" HorizontalAlignment="Left" Margin="0,12,0,0"/>
+                                </Grid>
+                            </Border>
+                        </Grid>
+                    </TabItem>
+
+                </TabControl>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>
