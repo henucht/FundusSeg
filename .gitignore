@@ -32,3 +32,6 @@ VesselSeg-Pytorch-master/
 *.cache
 .DS_Store
 .workbuddy/
+
+# RRWNet third-party reference (nested git, vendored)
+_rrwnet_src/
